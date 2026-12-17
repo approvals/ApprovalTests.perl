@@ -8,8 +8,8 @@ use version; our $VERSION = qv('v0.0.5_3');
     use Capture::Tiny qw(:all);
     use File::Touch;
     use FindBin::Real qw(Bin);
+    use English qw(-no_match_vars);
     use Moose::Role;
-    use Win32::Process;
 
     requires qw(exe argv);
 
@@ -21,9 +21,15 @@ use version; our $VERSION = qv('v0.0.5_3');
         $argv =~ s/RECEIVED/$received/gmisx;
         $argv =~ s/APPROVED/$approved/gmisx;
 
-        my $process;
-        Win32::Process::Create( $process, "$exe", "\"$exe\" $argv",
-            0, DETACHED_PROCESS, Bin() );
+        if ( $OSNAME eq 'MSWin32' ) {
+            require Win32::Process;
+            my $process;
+            Win32::Process::Create( $process, "$exe", "\"$exe\" $argv",
+                0, Win32::Process::DETACHED_PROCESS(), Bin() );
+            return;
+        }
+
+        system qq{"$exe" $argv &};
         return;
     }
 

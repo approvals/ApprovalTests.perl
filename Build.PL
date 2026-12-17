@@ -3,12 +3,6 @@ use strict;
 use warnings FATAL => 'all';
 use Module::Build;
 
-BEGIN {
-    if ( $^O ne 'MSWin32' ) {
-        die "No support for OS\n";
-    }
-}
-
 my $builder = Module::Build->new(
     module_name          => 'Test::Approvals',
     license              => 'apache',
@@ -51,7 +45,6 @@ my $builder = Module::Build->new(
         'Readonly'        => 0,
         'Storable'        => 0,
         'Test::Builder'   => 0,
-        'Win32::Process'  => 0,
     },
     add_to_cleanup => [
         'Test-Approvals-*',
@@ -72,5 +65,9 @@ my $builder = Module::Build->new(
         'lib/Test/*.bak',
     ],
 );
+
+if ( $^O eq 'MSWin32' ) {
+    $builder->requires->{'Win32::Process'} = 0;
+}
 
 $builder->create_build_script();
