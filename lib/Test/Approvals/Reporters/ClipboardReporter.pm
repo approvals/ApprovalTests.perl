@@ -5,7 +5,6 @@ use warnings FATAL => 'all';
 use version; our $VERSION = qv('v0.0.5_3');
 
 {
-    use Clipboard;
     use English qw(-no_match_vars);
     use Moose;
 
@@ -22,6 +21,8 @@ use version; our $VERSION = qv('v0.0.5_3');
 
     sub report {
         my ( $self, $received, $approved ) = @_;
+        require Clipboard;
+        Clipboard->import;
         Clipboard->copy( get_command_line( $received, $approved ) );
         return;
     }

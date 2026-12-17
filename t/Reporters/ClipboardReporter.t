@@ -4,7 +4,6 @@ use warnings FATAL => qw(all);
 use autodie;
 use version; our $VERSION = qv('v0.0.5_3');
 
-use Clipboard;
 use Test::Approvals qw(verify_ok use_reporter use_name namer);
 use Test::Approvals::Specs qw(describe it run_tests);
 use Test::Approvals::Reporters;
@@ -30,6 +29,8 @@ describe "A clipboard reporter" => sub {
       SKIP: {
             skip 'no clipboard available', 1
               if $^O ne 'MSWin32' && $^O ne 'darwin' && !$ENV{DISPLAY};
+            require Clipboard;
+            Clipboard->import;
             Clipboard->copy;
             my $reporter =
               Test::Approvals::Reporters::ClipboardReporter->new();
