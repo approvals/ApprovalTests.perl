@@ -13,10 +13,11 @@ result against an approved file and launches a diff reporter when they differ.
 - `bin/`: maintenance scripts (`criticizeall.pl`, `tidyall.pl`, `versionall.pl`)
 
 ## Build and test
-- Run `./build_and_test.sh`. It uses mise (`mise.toml` pins Perl) to install Perl, installs dependencies with
-  `cpanm`, then runs `perl Build.PL && ./Build && ./Build test`.
+- Run `./build_and_test`. It only calls mise: `mise install` then `mise task run build_and_test`.
+- `mise.toml` pins Perl and defines the tasks: `install_dependencies` (cpanm), `build` (`perl Build.PL && ./Build`),
+  `test` (`./Build test`), and `build_and_test`.
 - Runs on macOS and Linux. Windows isn't supported by mise's Perl (`skaji/relocatable-perl` has no Windows build);
   `Win32::Process` is only required on Windows.
-- CI: `.github/workflows/test.yml` runs `build_and_test.sh` on `ubuntu-latest` and `macos-latest` on push and monthly.
+- CI: `.github/workflows/test.yml` runs `build_and_test` on `ubuntu-latest` and `macos-latest` on push and monthly.
 - Tests that use paths pick Windows or Unix paths based on `$^O`.
 - Perl Critic config: `.perlcriticrc`; `t/critic.t` enforces it.
