@@ -11,6 +11,8 @@ use Test::More;
 
 use Path::Class;
 
+my ( $tmp, $sep ) = $^O eq 'MSWin32' ? ( 'C:\tmp', '\\' ) : ( '/tmp', '/' );
+
 describe 'An Approval', sub {
     use_reporter('Test::Approvals::Reporters::FakeReporter');
     it 'Reports failure using the configured reporter', sub {
@@ -25,23 +27,23 @@ describe 'An Approval', sub {
     it 'Can generate names in any directory' => sub {
         my ($spec) = @_;
         my $expected =
-            'C:\tmp\approvals.t.'
+            "$tmp${sep}approvals.t."
           . 'an_approval_can_generate_names_in_any_directory'
           . '.received.txt';
-        use_name_in( $spec, 'C:\tmp' );
+        use_name_in( $spec, $tmp );
         is namer()->get_received_file('txt'), $expected, namer()->name;
     };
 
     it 'Still provides expected name for names in other directory' => sub {
         my ($spec) = @_;
-        use_name_in( $spec, 'C:\tmp' );
+        use_name_in( $spec, $tmp );
         is $spec, namer()->name, $spec;
     };
 
     it 'Can accept a Path-Class object as the dir' => sub {
         my $spec = shift;
-        use_name_in( $spec, dir('C:\tmp') );
-        is namer()->directory, 'C:\tmp', namer()->name;
+        use_name_in( $spec, dir($tmp) );
+        is namer()->directory, $tmp, namer()->name;
     };
 
     it 'Can consistently dump data structures to strings' => sub {

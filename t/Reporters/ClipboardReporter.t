@@ -27,11 +27,16 @@ describe "A clipboard reporter" => sub {
     };
     it 'Reports to the clipboard' => sub {
         use_name(shift);
-        Clipboard->copy;
-        my $reporter = Test::Approvals::Reporters::ClipboardReporter->new();
-        $reporter->report( 'r', 'a' );
-        my $result = Clipboard->paste;
-        is $result, q{move /Y "r" "a"}, namer()->name;
+      SKIP: {
+            skip 'no clipboard available', 1
+              if $^O ne 'MSWin32' && $^O ne 'darwin' && !$ENV{DISPLAY};
+            Clipboard->copy;
+            my $reporter =
+              Test::Approvals::Reporters::ClipboardReporter->new();
+            $reporter->report( 'r', 'a' );
+            my $result = Clipboard->paste;
+            is $result, get_command_line( 'r', 'a' ), namer()->name;
+        }
     };
 };
 
