@@ -18,6 +18,8 @@ result against an approved file and launches a diff reporter when they differ.
   `test` (`./Build test`), and `build_and_test`.
 - Runs on macOS and Linux. Windows isn't supported by mise's Perl (`skaji/relocatable-perl` has no Windows build);
   `Win32::Process` is only required on Windows.
-- CI: `.github/workflows/test.yml` runs `build_and_test` on `ubuntu-latest` and `macos-latest` on push and monthly.
+- CI: `.github/workflows/test.yml` runs `build_and_test` on `ubuntu-latest` on push and monthly.
+  `.github/workflows/test-macos.yml` does the same on `macos-latest`, kept separate because macOS runners are often
+  unavailable and a job that never gets a runner is cancelled, which would fail the main build.
 - Tests that use paths pick Windows or Unix paths based on `$^O`.
 - Perl Critic config: `.perlcriticrc`; `t/critic.t` enforces it.
